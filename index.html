@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eBay Clone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background-color:#f5f5f5;}
+
+/* 🔹 Header */
+header{display:flex;justify-content:space-between;align-items:center;background-color:#f5f5f5;padding:10px 30px;font-size:14px;color:#333;flex-wrap:wrap;}
+header a{text-decoration:none;color:#333;margin-right:15px;}
+header a:hover{color:#3665f3;}
+header u{color:#0064d2;}
+.dropdown{position:relative;display:inline-block;}
+.dropdown-content{display:none;position:absolute;background-color:white;border:1px solid #ccc;min-width:180px;box-shadow:0 2px 8px rgba(0,0,0,0.15);z-index:10;border-radius:6px;overflow:hidden;}
+.dropdown:hover .dropdown-content{display:block;}
+.dropdown-content a,.dropdown-content p{display:block;padding:8px 12px;font-size:13px;color:#333;}
+.dropdown-content a:hover{background-color:#f2f2f2;}
+
+/* 🔹 Logo + Search */
+.logo-section{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background-color:#fff;border-bottom:1px solid #ddd;flex-wrap:wrap;gap:15px;}
+.logo-section img{width:120px;height:auto;cursor:pointer;}
+.category-btn{font-weight:600;font-size:14px;color:#333;cursor:pointer;line-height:1.2;}
+.category-btn:hover{color:#3665f3;}
+.search-bar{display:flex;align-items:center;flex:1;max-width:700px;border:2px solid #3665f3;border-radius:30px;overflow:hidden;background-color:#fff;}
+.search-bar input{flex:1;padding:10px 15px;border:none;font-size:15px;outline:none;}
+.search-bar select{border:none;border-left:1px solid #ddd;padding:10px;font-size:14px;background-color:#f9f9f9;cursor:pointer;}
+.search-bar button{background-color:#3665f3;color:white;border:none;padding:10px 25px;font-size:15px;cursor:pointer;transition:0.3s;}
+.search-bar button:hover{background-color:#264ec2;}
+.search-bar a{text-decoration:none;color:#0064d2;margin-left:12px;font-size:13px;white-space:nowrap;}
+.icon{font-size:22px;cursor:pointer;margin-left:10px;}
+.icon:hover{color:#3665f3;}
+
+/* 🔹 Bottom Category Nav */
+.category-nav{background-color:#fff;border-bottom:1px solid #ddd;display:flex;justify-content:center;flex-wrap:wrap;padding:10px 20px;gap:20px;}
+.category-nav a{color:#333;text-decoration:none;font-size:14px;padding:8px 10px;transition:0.3s;}
+.category-nav a:hover{color:#3665f3;border-bottom:2px solid #3665f3;}
+
+/* 🔹 Main Slider */
+.carousel-container{position:relative;max-width:100%;overflow:hidden;margin:20px auto;background-color:#fff;}
+.carousel{display:flex;transition:0.5s ease;}
+.carousel-slide{min-width:100%;position:relative;}
+.carousel-slide img{width:100%;height:400px;object-fit:cover;}
+.carousel-caption{position:absolute;bottom:20px;left:20px;color:white;background-color:rgba(0,0,0,0.4);padding:10px 15px;border-radius:5px;font-size:18px;}
+.prev,.next{position:absolute;top:50%;transform:translateY(-50%);background-color:rgba(0,0,0,0.5);color:white;border:none;font-size:30px;padding:5px 10px;cursor:pointer;border-radius:3px;}
+.prev{left:10px;}
+.next{right:10px;}
+
+/* 🔹 Shop Section */
+.shop {
+  width: 100%;
+  background: linear-gradient(to right, #f8f9fc, #ffffff);
+  border-top: 2px solid #ddd;
+  border-bottom: 2px solid #ddd;
+  padding: 50px 60px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.shop-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.shop-text {
+  max-width: 700px;
+}
+.shop h3 {
+  color: #3665f3;
+  font-size: 32px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.shop p {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.shop button {
+  background-color: #000;
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.shop button:hover {
+  background-color: #3665f3;
+}
+@media(max-width:768px) {
+  .shop-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .shop button {
+    align-self: center;
+  }
+}
+
+/* 🔹 Categories Section */
+.categories-section{max-width:1200px;margin:30px auto;padding:0 20px;}
+.categories-section h2{margin-bottom:20px;color:#333;}
+.categories-container{display:flex;justify-content:space-around;flex-wrap:wrap;gap:30px;}
+.category-card{display:flex;flex-direction:column;align-items:center;width:120px;text-align:center;cursor:pointer;transition:transform 0.3s;}
+.category-card:hover{transform:scale(1.05);}
+.category-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:10px;border:2px solid #ddd;padding:5px;background-color:#fff;}
+.category-card span{font-weight:bold;font-size:14px;color:#333;}
+
+/* 🔹 Responsive */
+@media(max-width:768px){
+  header{flex-direction:column;align-items:flex-start;gap:6px;}
+  .logo-section{flex-direction:column;align-items:center;text-align:center;}
+  .search-bar{width:100%;}
+  .category-nav{gap:10px;font-size:13px;padding:10px;}
+  .carousel-slide img{height:200px;}
+  .shop h3{font-size:22px;}
+  .shop p{font-size:14px;}
+  .categories-container{justify-content:center;gap:20px;}
+  .category-card{width:100px;}
+  .category-card img{width:100px;height:100px;}
+}
+
+.trending-section {
+  background-color: #fff;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  max-width: 900px;
+}
+
+.trending-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.trending-item:hover {
+  transform: translateY(-2px);
+}
+
+.trending-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: var(--card-shadow);
+}
+
+.trending-label {
+  font-size: 13px;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+.products-section {
+  padding: 32px 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.see-all {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.see-all:hover {
+  text-decoration: underline;
+}
+
+.products-carousel {
+  position: relative;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.products-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.product-card:hover {
+  box-shadow: var(--hover-shadow);
+  transform: translateY(-2px);
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  transition: all 0.2s;
+}
+
+.wishlist-btn:hover {
+  background: #f7f7f7;
+  transform: scale(1.1);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: var(--bg-light);
+}
+
+.product-info {
+  padding: 12px;
+}
+
+.product-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  border: 1px solid var(--border-color);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--card-shadow);
+  z-index: 10;
+  transition: all 0.2s;
+}
+
+.carousel-btn:hover {
+  background: var(--bg-light);
+  box-shadow: var(--hover-shadow);
+}
+
+.carousel-btn.prev {
+  left: -24px;
+}
+
+.carousel-btn.next {
+  right: -24px;
+}
+
+.deals-section {
+  padding: 32px 0;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.deal-featured {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+  color: #fff;
+  padding: 32px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.deal-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.deal-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.deal-btn {
+  background: #fff;
+  color: var(--text-dark);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+  transition: all 0.2s;
+}
+
+.deal-btn:hover {
+  background: var(--bg-light);
+  transform: scale(1.05);
+}
+
+.deal-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.deal-card:hover {
+  box-shadow: var(--hover-shadow);
+  transform: translateY(-2px);
+}
+
+.deal-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #c90000;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 10;
+}
+
+.deal-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: var(--bg-light);
+}
+
+.deal-info {
+  padding: 12px;
+}
+
+.deal-product-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.deal-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.deal-original {
+  font-size: 14px;
+  color: var(--text-gray);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.banner-section {
+  padding: 32px 0 48px;
+}
+
+.banner-card {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border-radius: 12px;
+  padding: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  overflow: hidden;
+}
+
+.banner-content {
+  flex: 1;
+  color: #fff;
+}
+
+.banner-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.banner-subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+
+.banner-btn {
+  background: #fff;
+  color: var(--text-dark);
+  border: none;
+  padding: 14px 32px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.banner-btn:hover {
+  background: var(--bg-light);
+  transform: scale(1.05);
+}
+
+.banner-images {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.banner-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+}
+
+.footer {
+  background: #fff;
+  border-top: 1px solid var(--border-color);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-gray);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .trending-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+
+  .trending-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .deals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .banner-title {
+    font-size: 24px;
+  }
+
+  .banner-images {
+    justify-content: center;
+  }
+
+  .banner-img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .carousel-btn {
+    display: none;
+  }
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- 🔹 Header -->
+<header>
+  <div class="header-left">
+    <a href="#">Hi! <u>Sign in</u> or <u>register</u></a>
+    <a href="#">Daily Deals</a>
+    <a href="#">Brand Outlet</a>
+    <a href="#">Gift Cards</a>
+    <a href="#">Help & Contact</a>
+  </div>
+  <div class="header-right">
+    <a href="#">Sell</a>
+    <div class="dropdown">
+      <a href="#">Watchlist ⮟</a>
+      <div class="dropdown-content"><p>Please sign in to view items you are watching.</p></div>
+    </div>
+    <div class="dropdown">
+      <a href="#">My eBay ⮟</a>
+      <div class="dropdown-content">
+        <a href="#">Summary</a>
+        <a href="#">Recently Viewed</a>
+        <a href="#">Bids/Offers</a>
+        <a href="#">Watchlist</a>
+        <a href="#">Purchase History</a>
+        <a href="#">Selling</a>
+        <a href="#">Saved Searches</a>
+        <a href="#">Saved Sellers</a>
+      </div>
+    </div>
+    <span class="icon">🔔</span>
+    <span class="icon">🛒</span>
+  </div>
+</header>
+
+<!-- 🔹 Logo + Search -->
+<section class="logo-section">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg" alt="eBay Logo">
+  <div class="category-dropdown">
+    <span class="category-btn">Shop by<br>Category ⮟</span>
+    <div class="dropdown-content">
+      <a href="#">Fashion</a><a href="#">Electronics</a><a href="#">Motors</a>
+      <a href="#">Collectibles</a><a href="#">Home & Garden</a>
+      <a href="#">Sporting Goods</a><a href="#">Toys</a><a href="#">Deals</a>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" placeholder="Search for anything...">
+    <select>
+      <option>All Categories</option><option>Electronics</option><option>Fashion</option>
+      <option>Home & Garden</option><option>Toys</option>
+    </select>
+    <button>Search</button>
+  </div>
+  <a href="#">Advanced</a>
+</section>
+
+<!-- 🔹 Category Nav -->
+<div class="category-nav">
+  <a href="#">eBay Live</a><a href="#">Electronics</a><a href="#">Motors</a>
+  <a href="#">Fashion</a><a href="#">Collectibles & Art</a>
+  <a href="#">Sports</a><a href="#">Health & Beauty</a>
+  <a href="#">Industrial Equipment</a><a href="#">Home & Garden</a>
+  <a href="#">Deals</a><a href="#">Sell</a>
+</div>
+
+<!-- 🔹 Carousel -->
+<div class="carousel-container">
+  <div class="carousel">
+    <div class="carousel-slide">
+      <img src="https://i.ebayimg.com/images/g/1xAAAOSwR~pgN7~R/s-l1600.jpg" alt="">
+      <div class="carousel-caption">Big Electronics Sale</div>
+    </div>
+    <div class="carousel-slide">
+      <img src="https://i.ebayimg.com/images/g/2zAAAOSwKJ1gN7~Q/s-l1600.jpg" alt="">
+      <div class="carousel-caption">Fashion Discounts</div>
+    </div>
+    <div class="carousel-slide">
+      <img src="https://i.ebayimg.com/images/g/3yAAAOSwNQ9gN7~S/s-l1600.jpg" alt="">
+      <div class="carousel-caption">Home & Garden Offers</div>
+    </div>
+  </div>
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</div>
+
+<!-- 🔹 Shop Section -->
+<div class="shop">
+  <div class="shop-content">
+    <div class="shop-text">
+      <h3>Shopping Made Easy</h3>
+      <p>Enjoy reliability, secure deliveries, and hassle-free returns with eBay Clone.</p>
+    </div>
+    <button>Start Now</button>
+  </div>
+</div>
+
+<!-- 🔹 Categories -->
+<section class="categories-section">
+  <h2>The Future in Your Hands</h2>
+  <div class="categories-container">
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/1xAAAOSwR~pgN7~R/s-l1600.jpg"><span>Laptops</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/2zAAAOSwKJ1gN7~Q/s-l1600.jpg"><span>Computer Parts</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/3yAAAOSwNQ9gN7~S/s-l1600.jpg"><span>Smartphones</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/4xAAAOSwF9dgn7~T/s-l1600.jpg"><span>Networking</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/5yAAAOSwP~dgn7~U/s-l1600.jpg"><span>Tablets</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/6zAAAOSwH4dgn7~V/s-l1600.jpg"><span>Storage</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/7xAAAOSwZ9dgn7~W/s-l1600.jpg"><span>Lenses</span></div>
+  </div>
+</section>
+<!-- 🔹 Categories -->
+
+<section class="categories-section">
+  <h2>Trending on eBay</h2>
+  <div class="categories-container">  
+ <div class="category-card"><img src="https://i.ebayimg.com/images/g/1xAAAOSwR~pgN7~R/s-l1600.jpg"><span> Tech</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/2zAAAOSwKJ1gN7~Q/s-l1600.jpg"><span>Motors</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/3yAAAOSwNQ9gN7~S/s-l1600.jpg"><span>Luxury</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/4xAAAOSwF9dgn7~T/s-l1600.jpg"><span>Collectibles and art</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/5yAAAOSwP~dgn7~U/s-l1600.jpg"><span>Home and garden</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/6zAAAOSwH4dgn7~V/s-l1600.jpg"><span>Trading cards</span></div>
+    <div class="category-card"><img src="https://i.ebayimg.com/images/g/7xAAAOSwZ9dgn7~W/s-l1600.jpg"><span>
+Health and beauty</span></div>
+  </div>
+</section>
+
+
+  
+
+        <section class="products-section">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">PC Laptops & Netbooks</h2>
+              <a href="#" class="see-all">See all</a>
+            </div>
+            <div class="products-carousel">
+              <button class="carousel-btn prev" aria-label="Previous">&lt;</button>
+              <div class="products-grid" id="laptops-grid">
+                <div class="product-card">
+                  <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                  <img src="https://images.pexels.com/photos/7974/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=400" alt="Laptop" class="product-image">
+                  <div class="product-info">
+                    <h3 class="product-title">Lenovo Yoga 7 2-in-1 16" PC Laptop</h3>
+                    <p class="product-price">$632.99</p>
+                  </div>
+                </div>
+                <div class="product-card">
+                  <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                  <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=400" alt="Laptop" class="product-image">
+                  <div class="product-info">
+                    <h3 class="product-title">Lenovo Yoga 7 2-in-1 16" PC Touchscreen</h3>
+                    <p class="product-price">$694.99</p>
+                  </div>
+                </div>
+                <div class="product-card">
+                  <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                  <img src="https://images.pexels.com/photos/303383/pexels-photo-303383.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Laptop" class="product-image">
+                  <div class="product-info">
+                    <h3 class="product-title">Toshiba Satellite S55-B5280 Laptop</h3>
+                    <p class="product-price">$324.95</p>
+                  </div>
+                </div>
+                <div class="product-card">
+                  <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                  <img src="https://images.pexels.com/photos/812264/pexels-photo-812264.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Laptop" class="product-image">
+                  <div class="product-info">
+                    <h3 class="product-title">TOSHIBA 14" HDD/SSD Laptop</h3>
+                    <p class="product-price">$299.95</p>
+                  </div>
+                </div>
+                <div class="product-card">
+                  <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                  <img src="https://images.pexels.com/photos/1229861/pexels-photo-1229861.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Laptop" class="product-image">
+                  <div class="product-info">
+                    <h3 class="product-title">ASUS Zenbook 15.6" 4K OLED AMD</h3>
+                    <p class="product-price">$999.95</p>
+                  </div>
+                </div>
+                <div class="product-card">
+                  <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                  <img src="https://images.pexels.com/photos/205421/pexels-photo-205421.png?auto=compress&cs=tinysrgb&w=400" alt="Laptop" class="product-image">
+                  <div class="product-info">
+                    <h3 class="product-title">Lenovo Yoga Touchscreen</h3>
+                    <p class="product-price">$820.00</p>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-btn next" aria-label="Next">&gt;</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="deals-section">
+          <div class="container">
+            <h2 class="section-title">Today's Deals</h2>
+            <div class="deals-grid">
+              <div class="deal-featured">
+                <h3 class="deal-title">Today's Deals</h3>
+                <p class="deal-subtitle">All the best deals</p>
+                <button class="deal-btn">Shop now</button>
+              </div>
+              <div class="deal-card">
+                <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                <span class="deal-badge">25% OFF: HOSTWITHAMOST</span>
+                <img src="https://images.pexels.com/photos/3965545/pexels-photo-3965545.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Dyson Product" class="deal-image">
+                <div class="deal-info">
+                  <h3 class="deal-product-title">Dyson Supersonic Hair Dryer</h3>
+                  <p class="deal-price">$279.99 <span class="deal-original">$349.99</span></p>
+                </div>
+              </div>
+              <div class="deal-card">
+                <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                <span class="deal-badge">25% OFF: HOSTWITHAMOST</span>
+                <img src="https://images.pexels.com/photos/4117497/pexels-photo-4117497.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Robot Vacuum" class="deal-image">
+                <div class="deal-info">
+                  <h3 class="deal-product-title">iRobot Roomba Robot Vacuum</h3>
+                  <p class="deal-price">$304.99 <span class="deal-original">$449.99</span></p>
+                </div>
+              </div>
+              <div class="deal-card">
+                <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                <span class="deal-badge">25% OFF: HOSTWITHAMOST</span>
+                <img src="https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Coffee Machine" class="deal-image">
+                <div class="deal-info">
+                  <h3 class="deal-product-title">Ninja Coffee Machine</h3>
+                  <p class="deal-price">$89.99 <span class="deal-original">$119.99</span></p>
+                </div>
+              </div>
+              <div class="deal-card">
+                <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+                <img src="https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Phones" class="deal-image">
+                <div class="deal-info">
+                  <h3 class="deal-product-title">Apple iPhone 15 Pro Max</h3>
+                  <p class="deal-price">$799.99 <span class="deal-original">$999.99</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="banner-section">
+          <div class="container">
+            <div class="banner-card">
+              <div class="banner-content">
+                <h2 class="banner-title">Endless accessories. Epic prices.</h2>
+                <p class="banner-subtitle">Browse millions of upgrades for your ride.</p>
+                <button class="banner-btn">Shop now</button>
+              </div>
+              <div class="banner-images">
+                <img src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Accessory 1" class="banner-img">
+                <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Accessory 2" class="banner-img">
+                <img src="https://images.pexels.com/photos/279906/pexels-photo-279906.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Accessory 3" class="banner-img">
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="banner-section">
+          <div class="container">
+            <div class="banner-card">
+              <div class="banner-content">
+                <h2 class="banner-title">Endless accessories. Epic prices.</h2>
+                <p class="banner-subtitle">Browse millions of upgrades for your ride.</p>
+                <button class="banner-btn">Shop now</button>
+              </div>
+              <div class="banner-images">
+                <img src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Accessory 1" class="banner-img">
+                <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Accessory 2" class="banner-img">
+                <img src="https://images.pexels.com/photos/279906/pexels-photo-279906.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Accessory 3" class="banner-img">
+              </div>
+            </div>
+          </div>
+        </section>
+
+       <!-- eBay-style Footer -->
+<footer class="footer" style="background:#f5f5f5;color:#333;font-family:Arial,sans-serif;">
+
+  <!-- Footer Top -->
+  <div class="footer-top" style="display:flex;flex-wrap:wrap;justify-content:space-between;padding:40px 20px;gap:30px;">
+
+    <!-- Buy -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">Buy</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Registration</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Bidding & buying help</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Stores</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Creator Collections</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay for Charity</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Charity Shop</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Seasonal Sales and events</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay Gift Cards</a></li>
+      </ul>
+    </div>
+
+    <!-- Sell -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">Sell</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Start selling</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">How to sell</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Business sellers</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Affiliates</a></li>
+      </ul>
+    </div>
+
+    <!-- Tools & Apps -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">Tools & Apps</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Developers</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Security center</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Site map</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay companies</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">TCGplayer</a></li>
+      </ul>
+    </div>
+
+    <!-- Stay Connected -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">Stay connected</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Facebook</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">X (Twitter)</a></li>
+      </ul>
+    </div>
+
+    <!-- About eBay -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">About eBay</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Company info</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">News</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Deferred Prosecution Agreement with District of Massachusetts</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Investors</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Careers</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Diversity & Inclusion</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Global Impact</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Government relations</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Advertise with us</a></li>
+      </ul>
+    </div>
+
+    <!-- Policies -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">Policies</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Verified Rights Owner (VeRO) Program</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eCI Licenses</a></li>
+      </ul>
+    </div>
+
+    <!-- Help & Contact -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">Help & Contact</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Seller Center</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">Contact Us</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay Returns</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay Money Back Guarantee</a></li>
+      </ul>
+    </div>
+
+    <!-- Community -->
+    <div class="footer-column" style="flex:1;min-width:180px;">
+      <h4 style="margin-bottom:12px;font-weight:bold;">Community</h4>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li><a href="#" style="text-decoration:none;color:#333;">Announcements</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay Community</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay for Business Podcast</a></li>
+        <li><a href="#" style="text-decoration:none;color:#333;">eBay Sites</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom" style="text-align:center;padding:20px;background:#e5e5e5;font-size:13px;">
+    United States | 
+    Copyright © 1995-2025 eBay Inc. All Rights Reserved. |
+    <a href="#" style="text-decoration:none;color:#333;">Accessibility</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">User Agreement</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">Privacy</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">Consumer Health Data</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">Payments Terms of Use</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">Cookies</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">CA Privacy Notice</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">Your Privacy Choices</a>, 
+    <a href="#" style="text-decoration:none;color:#333;">AdChoice</a>
+  </div>
+
+</footer>
+
+
+
+
+
+<!-- 🔹 Carousel Script -->
+<script>
+const prev=document.querySelector('.prev');
+const next=document.querySelector('.next');
+const carousel=document.querySelector('.carousel');
+let index=0;
+function updateCarousel(){
+  const slides=document.querySelectorAll('.carousel-slide');
+  const total=slides.length;
+  if(index<0) index=total-1;
+  if(index>=total) index=0;
+  carousel.style.transform=`translateX(-${index*100}%)`;
+}
+prev.addEventListener('click',()=>{index--;updateCarousel();});
+next.addEventListener('click',()=>{index++;updateCarousel();});
+setInterval(()=>{index++;updateCarousel();},5000);
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const laptopsGrid = document.getElementById('laptops-grid');
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+  const nextBtn = document.querySelector('.carousel-btn.next');
+
+  if (laptopsGrid && prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => {
+      laptopsGrid.scrollBy({
+        left: -400,
+        behavior: 'smooth'
+      });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      laptopsGrid.scrollBy({
+        left: 400,
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  const wishlistButtons = document.querySelectorAll('.wishlist-btn');
+  wishlistButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (btn.textContent === '♡') {
+        btn.textContent = '❤️';
+        btn.style.color = '#e53238';
+      } else {
+        btn.textContent = '♡';
+        btn.style.color = '#000';
+      }
+    });
+  });
+
+  const productCards = document.querySelectorAll('.product-card, .deal-card');
+  productCards.forEach(card => {
+    card.addEventListener('click', () => {
+      alert('Product clicked! In a real app, this would navigate to the product page.');
+    });
+  });
+
+  const trendingItems = document.querySelectorAll('.trending-item');
+  trendingItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const category = item.querySelector('.trending-label').textContent;
+      alert(`Browsing ${category} category`);
+    });
+  });
+});
+
+
+
+</script>
+
+</body>
+</html>
